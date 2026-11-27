@@ -19,7 +19,7 @@ Text anything and it lands in a searchable, tagged feed.
 ## Roadmap (personal use only)
 Scope: one user, no public launch. Dropped: Stripe billing, shared tags/groups, marketing landing, multi-user auth hardening, analytics.
 1. **Sync across my devices** — Supabase (or any single-user backend) behind the `store.ts` seam, with an offline outbox. One login is enough.
-2. **Capture from my phone** — SMS/WhatsApp via Twilio, or simply installing the app as a PWA with a share target. PWA is cheaper; Twilio only if I want true texting.
+2. ~~Capture from my phone~~ — PWA shipped (installable, offline, share target). Twilio texting still optional.
 3. **Photos** — attach images to a note.
 4. **Link previews** — fetch page title/image for saved links.
 5. **Swipe actions + undo** — mobile polish.

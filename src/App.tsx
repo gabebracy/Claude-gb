@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useData } from './store'
+import { consumeShare } from './share'
 import Landing from './components/Landing'
 import Dashboard from './components/Dashboard'
 
 export default function App() {
   const { settings } = useData()
+  const { tags } = useData()
   const [inApp, setInApp] = useState(() => {
+    if (consumeShare(tags)) { try { localStorage.setItem('mindchuk.entered', '1') } catch { /* ignore */ } return true }
     try { return localStorage.getItem('mindchuk.entered') === '1' || location.hash === '#/app' } catch { return false }
   })
   useEffect(() => {
