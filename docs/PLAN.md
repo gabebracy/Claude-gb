@@ -16,16 +16,14 @@ Text anything and it lands in a searchable, tagged feed.
 | Data | localStorage, cross-tab sync, JSON export/import. |
 | Tests | `npm test` — parser, repeats, tag filing. |
 
-## Roadmap (maps to the original's stack)
-1. **Accounts + sync** — Supabase (auth, Postgres, Realtime, Storage). Move `store.ts` behind an adapter; add an outbox for offline edits and conflict handling.
-2. **SMS / WhatsApp capture** — Twilio inbound webhook → Edge Function → insert note, run `parseCapture` server-side. Phone verification flow.
-3. **Photos** — Storage upload, gallery on the note.
-4. **Link previews / share sheet** — Edge Function that fetches OG data (SSRF-safe); `/share` route.
-5. **Shared tags / groups** — invites, roles (view / add / manage), RLS policies.
-6. **Billing** — Stripe Checkout + webhook, entitlement flag.
-7. **Native** — Capacitor iOS wrapper, push reminders, share extension.
-8. **Claude connect (MCP)** — expose notes to Claude via a token-scoped MCP server.
-9. **Polish** — swipe actions, undo, service worker/PWA, a11y audit.
+## Roadmap (personal use only)
+Scope: one user, no public launch. Dropped: Stripe billing, shared tags/groups, marketing landing, multi-user auth hardening, analytics.
+1. **Sync across my devices** — Supabase (or any single-user backend) behind the `store.ts` seam, with an offline outbox. One login is enough.
+2. **Capture from my phone** — SMS/WhatsApp via Twilio, or simply installing the app as a PWA with a share target. PWA is cheaper; Twilio only if I want true texting.
+3. **Photos** — attach images to a note.
+4. **Link previews** — fetch page title/image for saved links.
+5. **Swipe actions + undo** — mobile polish.
+6. **Claude connect (MCP)** — let Claude search my notes.
 
 ## Decisions
 - Local-first so the core loop is usable without any backend; the store API is the seam for Supabase.
