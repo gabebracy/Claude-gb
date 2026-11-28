@@ -110,6 +110,7 @@ export default function Dashboard() {
           <button onClick={() => setSyncOpen(true)}>{sync.state === 'syncing' ? 'Sync…' : sync.state === 'error' ? 'Sync ⚠' : sync.email ? 'Sync ✓' : 'Sync'}</button>
           <button onClick={download}>Export</button>
           <button onClick={() => fileRef.current?.click()}>Import</button>
+          <span className="empty-s" style={{ width: '100%', margin: 0 }}>build {__BUILD__}</span>
           <input ref={fileRef} type="file" accept="application/json" hidden onChange={(e) => onImport(e.target.files?.[0])} />
         </div>
       </aside>

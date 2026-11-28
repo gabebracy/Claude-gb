@@ -20,7 +20,7 @@ export default function QuickCapture() {
     setResult(r)
     setPhase('done')
     // Only vanish when we know the note is safe everywhere. Otherwise stay and say what happened.
-    if (r === 'synced' || r === 'not-configured') setTimeout(() => window.close(), 1500)
+    if (r === 'synced' || r === 'not-configured') setTimeout(() => window.close(), 3000)
     else if (r === 'timeout' || r === 'error') setTimeout(() => window.close(), 2500)
   }
 
@@ -35,7 +35,7 @@ export default function QuickCapture() {
 
   return (
     <div className="quick">
-      <div className="quick-head"><span className="wordmark">MindChuk</span><span className="hint">Enter to save · Esc to cancel</span></div>
+      <div className="quick-head"><span className="wordmark">MindChuk</span><span className="hint">Enter to save · Esc to cancel · build {__BUILD__}</span></div>
       {phase === 'typing' ? <Composer activeTagId={null} quick onSaved={saved} /> : (
         <div className="quick-done">
           <p className={warn ? 'err' : ''}>{phase === 'saving' ? 'Saving…' : msg[result]}</p>
