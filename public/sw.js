@@ -1,6 +1,9 @@
-// Offline shell: serve cached app instantly, refresh in the background.
-const CACHE = 'mindchuk-v3'
+// Offline shell. Pages: network first (so a new deploy shows up on the very next open), cache only
+// as the offline fallback. Hashed assets never change, so they are cache first.
+const CACHE = 'mindchuk-v4'
 const ROOT = self.registration.scope // e.g. https://host/claude-gb/
+const NAV_TIMEOUT = 3000
+
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(CACHE)
@@ -13,18 +16,37 @@ self.addEventListener('install', (e) => {
     await self.skipWaiting()
   })())
 })
+
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()))
 })
+
 self.addEventListener('fetch', (e) => {
   const req = e.request
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return
-  const isNav = req.mode === 'navigate'
-  e.respondWith(
-    caches.open(CACHE).then(async (c) => {
-      const hit = await c.match(isNav ? ROOT : req, { ignoreVary: true })
-      const net = fetch(req).then((r) => { if (r.ok) c.put(isNav ? ROOT : req, r.clone()); return r }).catch(() => hit)
-      return hit || net
-    })
-  )
+
+  if (req.mode === 'navigate') {
+    e.respondWith((async () => {
+      const c = await caches.open(CACHE)
+      try {
+        const ctl = new AbortController()
+        const t = setTimeout(() => ctl.abort(), NAV_TIMEOUT)
+        // Always ask the network for the page itself (query strings like ?quick=1 are irrelevant to the cached shell).
+        const res = await fetch(ROOT, { signal: ctl.signal, cache: 'no-cache' })
+        clearTimeout(t)
+        if (res.ok) { e.waitUntil(c.put(ROOT, res.clone())); return res }
+      } catch { /* offline or slow: fall through to the cached shell */ }
+      return (await c.match(ROOT, { ignoreVary: true })) || fetch(req)
+    })())
+    return
+  }
+
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE)
+    const hit = await c.match(req, { ignoreVary: true })
+    if (hit) return hit
+    const res = await fetch(req)
+    if (res.ok) e.waitUntil(c.put(req, res.clone()))
+    return res
+  })())
 })
