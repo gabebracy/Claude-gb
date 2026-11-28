@@ -5,6 +5,7 @@ import NoteCard from './NoteCard'
 import Kanban from './Kanban'
 import SyncPanel from './SyncPanel'
 import { useSyncStatus } from '../sync'
+import { useDrawerSwipe } from '../swipe'
 
 type View = 'feed' | 'reminders' | 'archive' | 'board'
 
@@ -21,6 +22,7 @@ export default function Dashboard() {
   const [syncOpen, setSyncOpen] = useState(false)
   const sync = useSyncStatus()
 
+  useDrawerSwipe(nav, setNav)
   useEffect(() => {
     if (!nav) return
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setNav(false) }
