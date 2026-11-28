@@ -65,6 +65,10 @@ drop policy if exists "own tags" on public.tags;
 create policy "own tags" on public.tags for all to authenticated
   using (user_id = auth.uid()) with check (user_id = auth.uid());
 
+-- Table privileges. Newer Supabase projects do not grant these automatically, and without them every
+-- request fails with "permission denied". RLS above still limits each user to their own rows.
+grant select, insert, update, delete on public.notes, public.tags to authenticated;
+
 -- No access at all for signed-out visitors.
 revoke all on public.notes, public.tags from anon;
 
