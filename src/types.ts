@@ -5,6 +5,7 @@ export interface Tag {
   keyword: string
   color: string
   parentId?: string | null
+  updatedAt?: number
 }
 
 export type Repeat =
@@ -33,10 +34,23 @@ export interface Settings {
   swipeLeft: 'archive' | 'delete'
 }
 
+export interface SyncMeta {
+  /** Account the local data was last synced with; a different login re-uploads everything. */
+  userId: string | null
+  /** Highest server `synced_at` already pulled, per table. */
+  cursorNotes: string | null
+  cursorTags: string | null
+  /** Records changed locally and not yet pushed. */
+  dirty: Record<string, 'note' | 'tag'>
+  /** Records deleted locally and not yet pushed (soft-deleted remotely). */
+  deleted: Record<string, { kind: 'note' | 'tag'; at: number }>
+}
+
 export interface Data {
   notes: Note[]
   tags: Tag[]
   settings: Settings
+  sync: SyncMeta
   /** Column order for each kanban board, keyed by sorted tag ids. */
   boards: Record<string, Record<string, string[]>>
 }

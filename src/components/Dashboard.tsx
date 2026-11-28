@@ -3,6 +3,8 @@ import { actions, useData } from '../store'
 import Composer from './Composer'
 import NoteCard from './NoteCard'
 import Kanban from './Kanban'
+import SyncPanel from './SyncPanel'
+import { useSyncStatus } from '../sync'
 
 type View = 'feed' | 'reminders' | 'archive' | 'board'
 
@@ -16,6 +18,8 @@ export default function Dashboard() {
   const [err, setErr] = useState('')
   const [nav, setNav] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
+  const [syncOpen, setSyncOpen] = useState(false)
+  const sync = useSyncStatus()
 
   // In-app reminder notifications while the tab is open.
   useEffect(() => {
@@ -103,6 +107,7 @@ export default function Dashboard() {
         <div className="foot">
           <button onClick={() => actions.setSettings({ theme: settings.theme === 'black' ? 'ink' : 'black' })}>Look: {settings.theme === 'black' ? 'Black' : 'Ink'}</button>
           {settings.theme === 'ink' && <button onClick={() => actions.setSettings({ inkShade: settings.inkShade === 'light' ? 'dark' : 'light' })}>Shade: {settings.inkShade}</button>}
+          <button onClick={() => setSyncOpen(true)}>{sync.state === 'syncing' ? 'Sync…' : sync.state === 'error' ? 'Sync ⚠' : sync.email ? 'Sync ✓' : 'Sync'}</button>
           <button onClick={download}>Export</button>
           <button onClick={() => fileRef.current?.click()}>Import</button>
           <input ref={fileRef} type="file" accept="application/json" hidden onChange={(e) => onImport(e.target.files?.[0])} />
@@ -124,6 +129,7 @@ export default function Dashboard() {
           <div className="feed">{filtered.map((n) => <NoteCard key={n.id} note={n} allTags={tags} tags={n.tagIds.map((id) => tagById.get(id)).filter(Boolean) as typeof tags} />)}</div>
         )}
       </main>
+      {syncOpen && <SyncPanel onClose={() => setSyncOpen(false)} />}
     </div>
   )
 }
