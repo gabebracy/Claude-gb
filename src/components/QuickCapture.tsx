@@ -20,13 +20,13 @@ export default function QuickCapture() {
     setResult(r)
     setPhase('done')
     // Only vanish when we know the note is safe everywhere. Otherwise stay and say what happened.
-    if (r === 'synced' || r === 'not-configured') setTimeout(() => window.close(), 250)
+    if (r === 'synced' || r === 'not-configured') setTimeout(() => window.close(), 1500)
     else if (r === 'timeout' || r === 'error') setTimeout(() => window.close(), 2500)
   }
 
   const msg: Record<FlushResult, string> = {
-    synced: 'Saved ✓',
-    'not-configured': 'Saved ✓ (this device only)',
+    synced: `Saved ✓ and synced${sync.email ? ` to ${sync.email}` : ''}`,
+    'not-configured': 'Saved ✓ on this device only (sync is not set up in this build)',
     'no-session': 'Saved in this Chrome profile only — you are not signed in to sync here, so it will not appear in your other windows or devices.',
     timeout: 'Saved on this device. Sync is slow; it will upload next time the app is open.',
     error: `Saved on this device. Sync failed${sync.error ? `: ${sync.error}` : ''}. It will retry later.`,
