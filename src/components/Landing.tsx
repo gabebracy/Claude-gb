@@ -1,25 +1,25 @@
 export default function Landing({ onEnter }: { onEnter: () => void }) {
   const features = [
-    ['Make your mark', 'One box. Type a thought, a link or a to-do, press Enter, and it’s notated.'],
-    ['Tags that do the filing', 'Open a note with a tag’s name, or drop in #tag anywhere, and it files itself.'],
-    ['Say when', 'Write “remind me to call the vet tomorrow at 3pm” or “every Monday” and Notate keeps the date.'],
-    ['Find the mark', 'Search by words, tag or date. Pin what matters today; archive what’s done.'],
-    ['Lay it out', 'Pick two or more tags to see them as columns, then drag a card to re-file it.'],
-    ['Wherever you are', 'Install it on your phone or laptop, use it offline, and sign in to keep every device in step. Your notation is yours: export it any time.'],
+    ['Empty your head', 'One box for whatever is rattling around: an idea, a figure, a link, a decision. Type it, press Enter, move on.'],
+    ['Remember the details', 'The numbers, the quotes, what was agreed in Tuesday’s meeting. Put it down once and it’s there when you need to cite it.'],
+    ['Sorted as you go', 'Open a note with a tag’s name, or drop in #tag, and it files itself. Line tags up as columns when you want the bigger picture.'],
+    ['Never miss it', 'Say “remind me to follow up with Dana on Friday at 10am” or “every Monday” and Notable keeps the date.'],
+    ['Find it in seconds', 'Search by words, tag or date. Pin what matters today and archive what’s done.'],
+    ['With you everywhere', 'Install it on your phone or laptop and use it offline. Sign in to keep every device in step, and export your notes any time.'],
   ]
   return (
     <main className="landing">
-      <header><span className="wordmark">Notate</span><button className="link" onClick={onEnter}>Open app</button></header>
+      <header><span className="wordmark">Notable</span><button className="link" onClick={onEnter}>Open app</button></header>
       <section className="hero">
-        <p className="eyebrow">Notation, without the ceremony</p>
-        <h1>Notate it<br />before it’s gone.</h1>
-        <p className="sub">Every thought deserves a mark. Make yours in seconds, and Notate keeps it findable.</p>
-        <button className="cta" onClick={onEnter}>Start notating</button>
+        <p className="eyebrow">A place for everything you figure out</p>
+        <h1>Your best thinking,<br />kept.</h1>
+        <p className="sub">Meeting notes, numbers, half-formed ideas, the thing you swore you’d remember. Put it down once, and find it the moment it matters.</p>
+        <button className="cta" onClick={onEnter}>Start thinking</button>
       </section>
       <section className="features">
         {features.map(([h, p]) => (<article key={h}><h3>{h}</h3><p>{p}</p></article>))}
       </section>
-      <footer>Notate · notated on your device, synced only if you sign in</footer>
+      <footer>Notable · your notes stay on your device, and sync only if you sign in</footer>
     </main>
   )
 }

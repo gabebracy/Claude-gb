@@ -1,6 +1,6 @@
-# Notate — product & engineering plan
+# Notable — product & engineering plan
 
-Notate is a private, local-first notes feed: capture anything and it lands in a searchable, tagged feed.
+Notable is a private, local-first notes feed: capture anything and it lands in a searchable, tagged feed.
 It began as a study of an existing notes app (mindchuk.com); the code and design here are independent.
 
 ## Shipped in v0.1 (this repo) — local-first web MVP

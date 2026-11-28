@@ -27,7 +27,7 @@ export default function Composer({ activeTagId, onSaved, quick }: { activeTagId:
   return (
     <div className="composer">
       <textarea ref={ref} rows={quick ? 4 : 2} value={text} autoFocus maxLength={10000} aria-label="New note"
-        placeholder="Notate anything…  try “ideas a better inbox” or “remind me to call the vet tomorrow at 3pm”"
+        placeholder="What’s on your mind?  try “ideas a better inbox” or “remind me to call the vet tomorrow at 3pm”"
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit() } }} />
       <div className="composer-row">

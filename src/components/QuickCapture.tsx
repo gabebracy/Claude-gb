@@ -35,12 +35,12 @@ export default function QuickCapture() {
 
   return (
     <div className="quick">
-      <div className="quick-head"><span className="wordmark">Notate</span><span className="hint">Enter to save · Esc to cancel · build {__BUILD__}</span></div>
+      <div className="quick-head"><span className="wordmark">Notable</span><span className="hint">Enter to save · Esc to cancel · build {__BUILD__}</span></div>
       {phase === 'typing' ? <Composer activeTagId={null} quick onSaved={saved} /> : (
         <div className="quick-done">
           <p className={warn ? 'err' : ''}>{phase === 'saving' ? 'Saving…' : msg[result]}</p>
           {phase === 'done' && result === 'no-session' && (
-            <p className="hint">Open this address in the Chrome profile where you use Notate, or sign in here: <a href={location.pathname} target="_blank" rel="noreferrer">open the app</a>.</p>
+            <p className="hint">Open this address in the Chrome profile where you use Notable, or sign in here: <a href={location.pathname} target="_blank" rel="noreferrer">open the app</a>.</p>
           )}
           {phase === 'done' && <button className="ghost" onClick={() => window.close()}>Close</button>}
         </div>

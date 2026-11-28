@@ -1,7 +1,7 @@
 {
-  "name": "Notate",
-  "short_name": "Notate",
-  "description": "Notate anything in seconds.",
+  "name": "Notable",
+  "short_name": "Notable",
+  "description": "Capture what is on your mind and find it when it matters.",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",

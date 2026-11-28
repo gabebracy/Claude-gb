@@ -156,7 +156,7 @@ export const actions = {
   importJson(json: string): string | null {
     try {
       const d = JSON.parse(json)
-      if (!Array.isArray(d.notes) || !Array.isArray(d.tags)) return 'That file is not a Notate export.'
+      if (!Array.isArray(d.notes) || !Array.isArray(d.tags)) return 'That file is not a Notable export.'
       // Merge by id (never drop what is already here), and stamp imports as fresh edits.
       const now = Date.now()
       const impNotes = (d.notes as Note[]).map((n) => ({ ...n, updatedAt: now }))

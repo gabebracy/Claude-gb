@@ -1,4 +1,4 @@
--- Notate sync schema. Run once in Supabase: SQL Editor -> New query -> paste -> Run.
+-- Notable sync schema. Run once in Supabase: SQL Editor -> New query -> paste -> Run.
 -- Safe to re-run.
 
 create table if not exists public.tags (

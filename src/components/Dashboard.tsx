@@ -37,7 +37,7 @@ export default function Dashboard() {
       for (const n of notes) {
         if (n.remindAt && !n.done && !n.notified && n.remindAt <= now && now - n.remindAt < 6 * 3600e3) {
           actions.markNotified(n.id)
-          if ('Notification' in window && Notification.permission === 'granted') new Notification('Notate', { body: n.text })
+          if ('Notification' in window && Notification.permission === 'granted') new Notification('Notable', { body: n.text })
         }
       }
     }
@@ -72,7 +72,7 @@ export default function Dashboard() {
   const download = () => {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([actions.exportJson()], { type: 'application/json' }))
-    a.download = `notate-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `notable-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(a.href)
   }
@@ -97,7 +97,7 @@ export default function Dashboard() {
       <button className="burger" aria-label="Open menu" aria-expanded={nav} onClick={() => setNav(true)}>☰</button>
       {nav && <div className="scrim" aria-hidden="true" onClick={() => setNav(false)} />}
       <aside className={nav ? 'open' : ''}>
-        <div className="side-head"><span className="wordmark">Notate</span><button className="navclose" aria-label="Hide sidebar" onClick={() => setNav(false)}>‹</button></div>
+        <div className="side-head"><span className="wordmark">Notable</span><button className="navclose" aria-label="Hide sidebar" onClick={() => setNav(false)}>‹</button></div>
         <nav>
           {([['feed', 'Feed'], ['reminders', 'Reminders'], ['board', 'Board'], ['archive', 'Archive']] as [View, string][]).map(([v, label]) => (
             <button key={v} className={view === v && !activeTag ? 'active' : ''} onClick={() => go(v)}>
@@ -132,10 +132,10 @@ export default function Dashboard() {
         </div>
         {view === 'board' ? (
           boardTags.length < 2
-            ? <p className="empty">Pick two or more tags in the sidebar to lay them out as columns.</p>
+            ? <p className="empty">Pick two or more tags in the sidebar to compare them side by side.</p>
             : <Kanban tags={boardTags.map((id) => tagById.get(id)!).filter(Boolean)} notes={filtered} />
         ) : filtered.length === 0 ? (
-          <p className="empty">{q ? 'No notes match that search.' : view === 'archive' ? 'Nothing archived yet.' : view === 'reminders' ? 'No reminders yet. Try writing “remind me to stretch tomorrow at 9am”.' : 'Nothing notated yet. Make your first mark above.'}</p>
+          <p className="empty">{q ? 'No notes match that search.' : view === 'archive' ? 'Nothing archived yet.' : view === 'reminders' ? 'No reminders yet. Try “remind me to follow up with Dana on Friday at 10am”.' : 'Nothing here yet. What’s on your mind?'}</p>
         ) : (
           <div className="feed">{filtered.map((n) => <NoteCard key={n.id} note={n} allTags={tags} tags={n.tagIds.map((id) => tagById.get(id)).filter(Boolean) as typeof tags} />)}</div>
         )}
