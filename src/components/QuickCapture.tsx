@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import Composer from './Composer'
-import { flushSync, useSyncStatus } from '../sync'
+import { flushSync, useSyncStatus, type FlushResult } from '../sync'
 
 /** Minimal capture window: type, Enter, saved + synced, window closes. Esc closes without saving. */
 export default function QuickCapture() {
   const [phase, setPhase] = useState<'typing' | 'saving' | 'done'>('typing')
+  const [result, setResult] = useState<FlushResult>('synced')
   const sync = useSyncStatus()
 
   useEffect(() => {
@@ -15,16 +16,34 @@ export default function QuickCapture() {
 
   const saved = async () => {
     setPhase('saving')
-    await flushSync()
+    const r = await flushSync()
+    setResult(r)
     setPhase('done')
-    window.close() // allowed for a window opened as a single-page app window
+    // Only vanish when we know the note is safe everywhere. Otherwise stay and say what happened.
+    if (r === 'synced' || r === 'not-configured') setTimeout(() => window.close(), 250)
+    else if (r === 'timeout' || r === 'error') setTimeout(() => window.close(), 2500)
   }
+
+  const msg: Record<FlushResult, string> = {
+    synced: 'Saved ✓',
+    'not-configured': 'Saved ✓ (this device only)',
+    'no-session': 'Saved in this Chrome profile only — you are not signed in to sync here, so it will not appear in your other windows or devices.',
+    timeout: 'Saved on this device. Sync is slow; it will upload next time the app is open.',
+    error: `Saved on this device. Sync failed${sync.error ? `: ${sync.error}` : ''}. It will retry later.`,
+  }
+  const warn = result === 'no-session' || result === 'error'
 
   return (
     <div className="quick">
-      <div className="quick-head"><span className="wordmark">MindChuk</span><span className="hint">Enter to save · Esc to cancel{sync.state === 'error' ? ' · offline, will sync later' : ''}</span></div>
+      <div className="quick-head"><span className="wordmark">MindChuk</span><span className="hint">Enter to save · Esc to cancel</span></div>
       {phase === 'typing' ? <Composer activeTagId={null} quick onSaved={saved} /> : (
-        <p className="quick-done">{phase === 'saving' ? 'Saving…' : 'Saved ✓ — you can close this window.'}</p>
+        <div className="quick-done">
+          <p className={warn ? 'err' : ''}>{phase === 'saving' ? 'Saving…' : msg[result]}</p>
+          {phase === 'done' && result === 'no-session' && (
+            <p className="hint">Open this address in the Chrome profile where you use MindChuk, or sign in here: <a href={location.pathname} target="_blank" rel="noreferrer">open the app</a>.</p>
+          )}
+          {phase === 'done' && <button className="ghost" onClick={() => window.close()}>Close</button>}
+        </div>
       )}
     </div>
   )
