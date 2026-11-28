@@ -37,7 +37,7 @@ export default function Dashboard() {
       for (const n of notes) {
         if (n.remindAt && !n.done && !n.notified && n.remindAt <= now && now - n.remindAt < 6 * 3600e3) {
           actions.markNotified(n.id)
-          if ('Notification' in window && Notification.permission === 'granted') new Notification('MindChuk', { body: n.text })
+          if ('Notification' in window && Notification.permission === 'granted') new Notification('Notate', { body: n.text })
         }
       }
     }
@@ -72,7 +72,7 @@ export default function Dashboard() {
   const download = () => {
     const a = document.createElement('a')
     a.href = URL.createObjectURL(new Blob([actions.exportJson()], { type: 'application/json' }))
-    a.download = `mindchuk-${new Date().toISOString().slice(0, 10)}.json`
+    a.download = `notate-${new Date().toISOString().slice(0, 10)}.json`
     a.click()
     URL.revokeObjectURL(a.href)
   }
@@ -97,7 +97,7 @@ export default function Dashboard() {
       <button className="burger" aria-label="Open menu" aria-expanded={nav} onClick={() => setNav(true)}>☰</button>
       {nav && <div className="scrim" aria-hidden="true" onClick={() => setNav(false)} />}
       <aside className={nav ? 'open' : ''}>
-        <div className="side-head"><span className="wordmark">MindChuk</span><button className="navclose" aria-label="Hide sidebar" onClick={() => setNav(false)}>‹</button></div>
+        <div className="side-head"><span className="wordmark">Notate</span><button className="navclose" aria-label="Hide sidebar" onClick={() => setNav(false)}>‹</button></div>
         <nav>
           {([['feed', 'Feed'], ['reminders', 'Reminders'], ['board', 'Board'], ['archive', 'Archive']] as [View, string][]).map(([v, label]) => (
             <button key={v} className={view === v && !activeTag ? 'active' : ''} onClick={() => go(v)}>

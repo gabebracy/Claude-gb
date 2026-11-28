@@ -1,4 +1,4 @@
--- MindChuk sync schema. Run once in Supabase: SQL Editor -> New query -> paste -> Run.
+-- Notate sync schema. Run once in Supabase: SQL Editor -> New query -> paste -> Run.
 -- Safe to re-run.
 
 create table if not exists public.tags (

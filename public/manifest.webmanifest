@@ -1,7 +1,7 @@
 {
-  "name": "MindChuk",
-  "short_name": "MindChuk",
-  "description": "The private feed for your brain.",
+  "name": "Notate",
+  "short_name": "Notate",
+  "description": "Capture ideas, notes and links in seconds.",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",

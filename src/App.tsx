@@ -5,6 +5,7 @@ import Landing from './components/Landing'
 import Dashboard from './components/Dashboard'
 import QuickCapture from './components/QuickCapture'
 
+// ('mindchuk.entered' keeps its original name for the same reason as the store key.)
 const QUICK = new URLSearchParams(location.search).get('quick') === '1'
 
 export default function App() {

@@ -9,7 +9,7 @@ export default function Landing({ onEnter }: { onEnter: () => void }) {
   ]
   return (
     <main className="landing">
-      <header><span className="wordmark">MindChuk</span><button className="link" onClick={onEnter}>Open app</button></header>
+      <header><span className="wordmark">Notate</span><button className="link" onClick={onEnter}>Open app</button></header>
       <section className="hero">
         <p className="eyebrow">The private feed for your brain</p>
         <h1>For minds that<br />never turn off.</h1>
@@ -19,7 +19,7 @@ export default function Landing({ onEnter }: { onEnter: () => void }) {
       <section className="features">
         {features.map(([h, p]) => (<article key={h}><h3>{h}</h3><p>{p}</p></article>))}
       </section>
-      <footer>MindChuk · your notes never leave this browser</footer>
+      <footer>Notate · your notes never leave this browser</footer>
     </main>
   )
 }

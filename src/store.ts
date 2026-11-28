@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react'
 import type { Data, Note, Settings, SyncMeta, Tag } from './types'
 import { nextOccurrence, type ParsedCapture } from './parse'
 
+// Storage key keeps its original name on purpose: renaming it would orphan every device's saved notes.
 const KEY = 'mindchuk.v1'
 export const COLORS = ['#fbbf24', '#34c759', '#60a5fa', '#f472b6', '#a78bfa', '#fb923c', '#2dd4bf', '#f87171']
 export const uid = () => crypto.randomUUID()
@@ -155,7 +156,7 @@ export const actions = {
   importJson(json: string): string | null {
     try {
       const d = JSON.parse(json)
-      if (!Array.isArray(d.notes) || !Array.isArray(d.tags)) return 'That file is not a MindChuk export.'
+      if (!Array.isArray(d.notes) || !Array.isArray(d.tags)) return 'That file is not a Notate export.'
       // Merge by id (never drop what is already here), and stamp imports as fresh edits.
       const now = Date.now()
       const impNotes = (d.notes as Note[]).map((n) => ({ ...n, updatedAt: now }))

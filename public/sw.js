@@ -1,6 +1,6 @@
 // Offline shell. Pages: network first (so a new deploy shows up on the very next open), cache only
 // as the offline fallback. Hashed assets never change, so they are cache first.
-const CACHE = 'mindchuk-v4'
+const CACHE = 'notate-v5'
 const ROOT = self.registration.scope // e.g. https://host/claude-gb/
 const NAV_TIMEOUT = 3000
 

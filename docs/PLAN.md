@@ -1,7 +1,7 @@
-# MindChuk clone — product & engineering plan
+# Notate — product & engineering plan
 
-Reverse-engineered from the public site (mindchuk.com): "the private feed for your brain".
-Text anything and it lands in a searchable, tagged feed.
+Notate is a private, local-first notes feed: capture anything and it lands in a searchable, tagged feed.
+It began as a study of an existing notes app (mindchuk.com); the code and design here are independent.
 
 ## Shipped in v0.1 (this repo) — local-first web MVP
 | Area | What works |
