@@ -30,7 +30,9 @@ small{color:var(--muted);margin-left:auto;font-size:11px}
 /* app shell */
 .app{display:grid;grid-template-columns:260px 1fr;height:100%}
 aside{border-right:1px solid var(--line);background:var(--panel);padding:18px 12px;overflow:auto;display:flex;flex-direction:column;gap:4px}
-aside .wordmark{padding:0 12px 14px}
+aside .wordmark{padding:0 12px}
+.side-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px}
+.navclose,.scrim{display:none}
 aside nav{display:flex;flex-direction:column}
 aside nav button,.tagrow button,.tagrow label{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:7px 12px;border-radius:6px;color:var(--muted)}
 aside nav button:hover,.tagrow:hover{background:var(--card)}
@@ -91,7 +93,9 @@ textarea{width:100%;resize:vertical;background:transparent;border:0;outline:0}
 @media(max-width:760px){
   .app{grid-template-columns:1fr}
   aside{position:fixed;inset:0 25% 0 0;z-index:5;transform:translateX(-101%);transition:transform .2s}
-  aside.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
+  aside.open{transform:none}
+  .scrim{display:block;position:fixed;inset:0;z-index:4;background:rgba(0,0,0,.6)}
+  .navclose{display:grid;place-items:center;width:36px;height:36px;margin-right:4px;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:24px;line-height:1}
   .burger{display:block;position:fixed;top:10px;left:10px;z-index:4;font-size:20px;padding:4px 10px}
   main{padding:56px 14px 24px}
 }

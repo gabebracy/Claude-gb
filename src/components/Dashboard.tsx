@@ -21,6 +21,13 @@ export default function Dashboard() {
   const [syncOpen, setSyncOpen] = useState(false)
   const sync = useSyncStatus()
 
+  useEffect(() => {
+    if (!nav) return
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setNav(false) }
+    addEventListener('keydown', onKey)
+    return () => removeEventListener('keydown', onKey)
+  }, [nav])
+
   // In-app reminder notifications while the tab is open.
   useEffect(() => {
     const tick = () => {
@@ -85,9 +92,10 @@ export default function Dashboard() {
 
   return (
     <div className="app">
-      <button className="burger" aria-label="Menu" onClick={() => setNav(!nav)}>☰</button>
+      <button className="burger" aria-label="Open menu" aria-expanded={nav} onClick={() => setNav(true)}>☰</button>
+      {nav && <div className="scrim" aria-hidden="true" onClick={() => setNav(false)} />}
       <aside className={nav ? 'open' : ''}>
-        <div className="wordmark">MindChuk</div>
+        <div className="side-head"><span className="wordmark">MindChuk</span><button className="navclose" aria-label="Hide sidebar" onClick={() => setNav(false)}>‹</button></div>
         <nav>
           {([['feed', 'Feed'], ['reminders', 'Reminders'], ['board', 'Board'], ['archive', 'Archive']] as [View, string][]).map(([v, label]) => (
             <button key={v} className={view === v && !activeTag ? 'active' : ''} onClick={() => go(v)}>
