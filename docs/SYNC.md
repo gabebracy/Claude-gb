@@ -12,12 +12,13 @@ Sync is optional. Without it the app keeps notes on each device. One-time setup,
 - After you have created your own account (step 4), go to **Sign In / Providers** and turn **Allow new users to sign up** **off**. This is the important one: it makes the project single-user.
 
 ## 3. Give the app the project's public keys
-Supabase → **Project Settings → API**: copy the **Project URL** and the **anon public** key. The anon key is designed to be public; row-level security in the schema is what protects your data (it is useless without your login).
-Never put the `service_role` key in the app or the repo.
+Supabase → **Project Settings → API Keys**: copy the **Publishable key** (`sb_publishable_…`; older projects call it the "anon" key). The **Project URL** is `https://<project-ref>.supabase.co` — the ref is in your dashboard address bar, and the URL is also shown under **Data API** or the **Connect** button.
+The publishable key is designed to be public; row-level security in the schema is what protects your data (it is useless without your login).
+Never put the **secret** (or legacy `service_role`) key in the app or the repo.
 
 GitHub → repo **Settings → Secrets and variables → Actions → Variables** → add:
 - `SUPABASE_URL` = the Project URL
-- `SUPABASE_ANON_KEY` = the anon public key
+- `SUPABASE_ANON_KEY` = the publishable key (the variable keeps this name)
 
 Then re-run **Actions → Deploy to GitHub Pages**.
 
