@@ -116,3 +116,16 @@ export async function signUp(email: string, password: string): Promise<string | 
   return null
 }
 export async function signOut() { await client?.auth.signOut() }
+
+const hasStoredSession = () => {
+  try { for (let i = 0; i < localStorage.length; i++) if (/^sb-.+-auth-token$/.test(localStorage.key(i) ?? '')) return true } catch { /* ignore */ }
+  return false
+}
+/** Upload pending edits before a short-lived window closes. Never waits longer than `ms`. */
+export async function flushSync(ms = 4000): Promise<void> {
+  if (!syncConfigured || !hasStoredSession()) return
+  const end = Date.now() + ms
+  while (!status.email && Date.now() < end) await new Promise((r) => setTimeout(r, 100)) // session restoring
+  if (!status.email) return
+  await Promise.race([syncNow(), new Promise((r) => setTimeout(r, Math.max(0, end - Date.now())))])
+}

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { actions, useData } from '../store'
 import { parseCapture, describeRepeat } from '../parse'
 
-export default function Composer({ activeTagId }: { activeTagId: string | null }) {
+export default function Composer({ activeTagId, onSaved, quick }: { activeTagId: string | null; onSaved?: () => void; quick?: boolean }) {
   const { tags } = useData()
   const [text, setText] = useState('')
   const [flash, setFlash] = useState('')
@@ -21,11 +21,12 @@ export default function Composer({ activeTagId }: { activeTagId: string | null }
     setTimeout(() => setFlash(''), 2200)
     setText('')
     ref.current?.focus()
+    onSaved?.()
   }
 
   return (
     <div className="composer">
-      <textarea ref={ref} rows={2} value={text} autoFocus maxLength={10000} aria-label="New note"
+      <textarea ref={ref} rows={quick ? 4 : 2} value={text} autoFocus maxLength={10000} aria-label="New note"
         placeholder="Text it anything…  try “ideas a better inbox” or “remind me to call the vet tomorrow at 3pm”"
         onChange={(e) => setText(e.target.value)}
         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit() } }} />
