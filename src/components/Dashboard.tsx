@@ -113,7 +113,7 @@ export default function Dashboard() {
           <button onClick={addTag} aria-label="Add tag">+</button>
         </div>
         {err && <p className="err">{err}</p>}
-        <p className="empty-s">Start a note with a tag’s word, or add #word, and it files itself.</p>
+        <p className="empty-s">Start a note with a tag’s name, or put #tag anywhere in it, to file it automatically.</p>
         <div className="foot">
           <button onClick={() => actions.setSettings({ theme: settings.theme === 'black' ? 'ink' : 'black' })}>Look: {settings.theme === 'black' ? 'Black' : 'Ink'}</button>
           {settings.theme === 'ink' && <button onClick={() => actions.setSettings({ inkShade: settings.inkShade === 'light' ? 'dark' : 'light' })}>Shade: {settings.inkShade}</button>}
@@ -132,10 +132,10 @@ export default function Dashboard() {
         </div>
         {view === 'board' ? (
           boardTags.length < 2
-            ? <p className="empty">Choose two or more tags in the sidebar to become columns.</p>
+            ? <p className="empty">Pick two or more tags in the sidebar to lay them out as columns.</p>
             : <Kanban tags={boardTags.map((id) => tagById.get(id)!).filter(Boolean)} notes={filtered} />
         ) : filtered.length === 0 ? (
-          <p className="empty">{q ? 'Nothing matches that search.' : view === 'archive' ? 'Nothing archived.' : view === 'reminders' ? 'No reminders. Try “remind me to stretch tomorrow at 9am”.' : 'Get it out of your head. We’ll hold onto it.'}</p>
+          <p className="empty">{q ? 'No notes match that search.' : view === 'archive' ? 'Nothing archived yet.' : view === 'reminders' ? 'No reminders yet. Try writing “remind me to stretch tomorrow at 9am”.' : 'Nothing notated yet. Make your first mark above.'}</p>
         ) : (
           <div className="feed">{filtered.map((n) => <NoteCard key={n.id} note={n} allTags={tags} tags={n.tagIds.map((id) => tagById.get(id)).filter(Boolean) as typeof tags} />)}</div>
         )}
